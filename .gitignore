@@ -1,0 +1,35 @@
+# Entorno
+.env
+.venv
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs y tests
+*.log
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Docker
+*.log

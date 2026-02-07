@@ -1,0 +1,22 @@
+# PostgreSQL 15+ con extensión pgvector para desarrollo local
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: recomendador_pelis_db
+    environment:
+      POSTGRES_USER: recomendador
+      POSTGRES_PASSWORD: recomendador_dev
+      POSTGRES_DB: recomendador_pelis
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/scripts/init_db.sql:/docker-entrypoint-initdb.d/01_init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U recomendador -d recomendador_pelis"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
